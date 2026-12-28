@@ -12,7 +12,7 @@ npm run build && npm start
 
 | Route | Design | Notes |
 |---|---|---|
-| `/` | `index.html` | |
+| `/` | — | «Фасад у масштабі», designed in code; `index.html` is the previous look |
 | `/about` | `about.html` | |
 | `/programs` | `programs.html` | |
 | `/enrolment` | `enrolment.html` | `#grade-1`, `#grade-ucan`… preselect the class |
@@ -25,8 +25,9 @@ Old live-site addresses (`/philosophy`, `/uk/infrastructure`, `/uk/news/<slug>`�
 
 ## Where things are
 
-- `src/app/**/page.tsx` — pages (server components). Markup and inline styles match the design 1:1.
-- Interactive parts are small client components next to their page: `Voices`, `programs/ClubsFilter`, `enrolment/GradePicker`, `enrolment/Faq`, `news/NewsFeed`, `news/[slug]/share`, `contacts/ContactForm`; the day schedule (Home + Programs) is `components/DaySchedule`.
+- `src/app/**/page.tsx` — pages (server components). Markup and inline styles match the design 1:1, except on the home page.
+- Home: photo tiles are windows with a painted reveal, and tile sizes carry data (programmes by years, the day by minutes, the campus by m²). The rules and tokens open `app/home.module.css`; `Viewpoint` moves the reveals with the pointer.
+- Interactive parts are small client components next to their page: `Voices`, `programs/ClubsFilter`, `enrolment/GradePicker`, `enrolment/Faq`, `news/NewsFeed`, `news/[slug]/share`, `contacts/ContactForm`; the day schedule (Home + Programs) is `components/DaySchedule`; the page passes its heading.
 - `src/components` — `SiteHeader` (nav), `MenuSheet` (burger menu below 1100 px, from `mobile-menu.html`: sections + a search that filters the menu links), `SiteFooter` (+ phone action bar), `Breadcrumbs`.
 - `src/content/news.ts` — the stories: text and photos from novoshkola.com.ua, titles and teasers as edited in the design.
 - `src/app/globals.css` — what inline styles can't do: hover/focus, responsive overrides (design `base.css` + page styles).
