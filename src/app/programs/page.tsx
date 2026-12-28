@@ -593,7 +593,41 @@ export default function ProgramsPage() {
             </span>
           </a>
         </section>
-        <DaySchedule id="day" eyebrow="Розклад дня" title="Як минає день у кожному віці" />
+        <DaySchedule
+          id="day"
+          heading={
+            <div style={{ display: "flex", flexDirection: "column", gap: 12, maxWidth: 760 }}>
+              <span
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 10,
+                  fontSize: 12.5,
+                  fontWeight: 800,
+                  letterSpacing: 1.4,
+                  textTransform: "uppercase",
+                  color: "#5F6366",
+                }}
+              >
+                <span style={{ width: 26, height: 2, background: "#8CC63F" }} />
+                Розклад дня
+              </span>
+              <h2
+                id="day-title"
+                style={{
+                  margin: 0,
+                  fontSize: "clamp(30px, 3vw, 40px)",
+                  lineHeight: 1.1,
+                  fontWeight: 800,
+                  letterSpacing: -1.4,
+                  textWrap: "balance",
+                }}
+              >
+                Як минає день у кожному віці
+              </h2>
+            </div>
+          }
+        />
         <section id="kdp" aria-labelledby="kdp-title" style={{ marginTop: 56 }}>
           <div
             style={{

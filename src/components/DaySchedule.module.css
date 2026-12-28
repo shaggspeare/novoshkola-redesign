@@ -1,0 +1,54 @@
+/* The day as a score: three tracks, drawn to scale — one grid column is 5 minutes.
+   Narrow containers get the same <ol> as a plain list. --r comes from the page (28 px unless it says otherwise). */
+.day { container-type: inline-size; margin-top: var(--day-gap, 56px); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; padding: 0 var(--day-pad, 8px) 24px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tabs button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: #fff; color: #3a3e42; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.tabs button:hover { background: #dfe1dc; }
+.tabs button[aria-selected="true"] { background: #16181a; color: #fff; }
+
+@container (max-width: 599px) { .tabs { gap: 4px; } .tabs button { padding: 0 14px; } }
+
+.panel { padding: clamp(22px, 3cqi, 44px); border-radius: var(--r, 28px); background: #fff; }
+.about { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 40px; }
+.about h3 { margin: 0 0 6px; font-size: 22px; font-weight: 600; line-height: 1.2; letter-spacing: -0.025em; }
+.about p { margin: 0; font-size: 15.5px; line-height: 1.55; font-weight: 500; color: #4a4e52; }
+
+.score { margin-top: 22px; }
+.tracks, .hours { display: none; }
+.score ol { margin: 0; padding: 0; list-style: none; }
+.score li { display: flex; align-items: baseline; gap: 12px; padding: 11px 0; border-top: 1px solid #e3e5e0; font-size: 15.5px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
+.score li::before { content: ""; flex: none; width: 10px; height: 10px; background: var(--c); }
+.score time { flex: none; width: 92px; font-size: 14px; font-weight: 500; letter-spacing: 0; color: #5f6366; }
+.lesson { --c: #5b3fa8; }
+.meal { --c: #8cc63f; }
+.rest { --c: #cfd3cb; }
+.club { --c: #f18f80; }
+
+@container (min-width: 1000px) {
+  .head { flex-wrap: nowrap; }
+  .tabs { flex: none; }
+  .score { display: grid; grid-template-columns: 124px minmax(0, 1fr); column-gap: 24px; margin-top: 34px; }
+  .tracks, .hours, .score ol { display: grid; grid-template-rows: repeat(3, 126px); }
+  .tracks, .score ol { padding-top: 40px; }
+  .tracks { grid-area: 1 / 1; font-size: 14px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+  .hours, .score ol { grid-area: 1 / 2; grid-template-columns: repeat(114, minmax(0, 1fr)); }
+  .hours { grid-template-rows: 1fr; font-size: 14px; font-weight: 500; color: #5f6366; }
+  .hours span { grid-row: 1; width: 0; padding-left: 7px; border-left: 1px solid #e3e5e0; white-space: nowrap; }
+  .hours span:last-child { justify-self: end; padding: 0 3px 0 0; border-width: 0 1px 0 0; border-right: 1px solid #e3e5e0; direction: rtl; }
+  .score li { position: relative; grid-column: var(--from) / var(--to); align-self: start; display: block; padding: 0; border: 0; font-size: 14px; line-height: 1.25; animation: draw 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; animation-delay: calc(var(--from) * 5ms); }
+  .score li::before { display: block; width: auto; height: 60px; margin-bottom: 8px; }
+  .score time { display: block; width: max-content; background: #fff; }
+  .score time span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  /* a label may be wider than its block: it runs into the empty minutes after it and knocks out the hour lines */
+  .label { display: block; width: max-content; max-width: calc(var(--room) / (var(--to) - var(--from)) * 100%); background: #fff; text-wrap: balance; }
+  .lesson { grid-row: 1; }
+  .meal, .rest { grid-row: 2; }
+  .club { grid-row: 3; }
+  /* going home, 17:45–18:00: no minutes left after it, so the label hangs leftwards, a line below «Вечеря» */
+  .score .rest:last-child { display: grid; gap: 0; grid-template-columns: minmax(0, 1fr); justify-items: end; text-align: right; }
+  .score .rest:last-child::before { justify-self: stretch; }
+  .rest:last-child .label { max-width: 90px; margin-top: 1.25em; }
+}
+@keyframes draw { from { opacity: 0; translate: -12px 0; } }
+@media (prefers-reduced-motion: reduce) { .score li { animation: none !important; } }
